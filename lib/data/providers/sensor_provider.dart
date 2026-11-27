@@ -20,3 +20,17 @@ final liveBreathDataProvider = StreamProvider<LiveBreathData>((ref) {
   final repo = ref.watch(sensorRepositoryProvider);
   return repo.watchLiveData();
 });
+
+/// Provider riwayat data langsung hingga 300 data point (5 menit terakhir).
+final liveBreathHistoryProvider = StreamProvider<List<LiveBreathData>>((ref) async* {
+  final history = <LiveBreathData>[];
+  final repo = ref.watch(sensorRepositoryProvider);
+
+  await for (final data in repo.watchLiveData()) {
+    history.add(data);
+    if (history.length > 300) {
+      history.removeAt(0);
+    }
+    yield List<LiveBreathData>.from(history);
+  }
+});
