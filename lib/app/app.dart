@@ -53,10 +53,12 @@ class _HomeShellState extends ConsumerState<_HomeShell> {
     final isDesktop = Platform.isWindows || Platform.isLinux || Platform.isMacOS;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_titles[_selectedIndex]),
-        centerTitle: true,
-      ),
+      appBar: _selectedIndex == 0
+          ? null
+          : AppBar(
+              title: Text(_titles[_selectedIndex]),
+              centerTitle: true,
+            ),
       body: isDesktop
           ? Center(
               child: ConstrainedBox(
